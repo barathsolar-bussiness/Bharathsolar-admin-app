@@ -16,7 +16,7 @@
       --text: #1e293b;
       --border: #e2e8f0;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg);
@@ -129,12 +129,24 @@
     .stat-num { font-size: 1.35rem; font-weight: 800; color: var(--navy); }
     .stat-label { font-size: 0.76rem; color: #64748b; font-weight: 600; }
 
-    /* Bulk Delete Toolbar */
+    /* Toolbar: Export + Bulk Delete */
     .toolbar {
       padding: 10px 14px 2px;
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
       position: relative;
+    }
+    .menu-anchor { position: relative; }
+    .export-btn {
+      background: #dcfce7;
+      color: #166534;
+      border: 1.5px solid #bbf7d0;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
     }
     .bulk-btn {
       background: #fee2e2;
@@ -145,11 +157,10 @@
       font-size: 0.84rem;
       font-weight: 800;
     }
-    .bulk-menu {
+    .drop-menu {
       display: none;
       position: absolute;
-      right: 14px;
-      top: 48px;
+      top: 42px;
       background: #fff;
       border-radius: 12px;
       box-shadow: 0 10px 28px rgba(0,0,0,0.18);
@@ -158,19 +169,22 @@
       z-index: 60;
       overflow: hidden;
     }
-    .bulk-menu.open { display: block; }
-    .bulk-menu button {
+    .drop-menu.left { left: 0; }
+    .drop-menu.right { right: 0; }
+    .drop-menu.open { display: block; }
+    .drop-menu button {
       width: 100%;
       text-align: left;
       background: #fff;
       border: none;
       border-bottom: 1px solid var(--border);
       padding: 12px 14px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--text);
     }
-    .bulk-menu button:last-child { border-bottom: none; color: var(--red); }
+    .drop-menu button:last-child { border-bottom: none; }
+    .drop-menu button.danger { color: var(--red); }
 
     /* Bookings List */
     .bookings-container {
@@ -185,6 +199,7 @@
       padding: 15px;
       box-shadow: 0 3px 12px rgba(0,0,0,0.06);
       border-left: 5px solid var(--orange);
+      page-break-inside: avoid;
     }
     .booking-card.status-Called { border-left-color: #2563eb; }
     .booking-card.status-Completed { border-left-color: var(--green); }
@@ -297,7 +312,7 @@
       font-size: 0.84rem;
     }
 
-    /* Custom In-App Confirmation Modal (Replaces blocked WebView confirm/alert) */
+    /* Custom In-App Confirmation Modal */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -331,6 +346,14 @@
     }
     .btn-m-cancel { background: #e2e8f0; color: var(--text); }
     .btn-m-delete { background: var(--red); color: #fff; }
+
+    /* Clean Print / PDF Layout */
+    @media print {
+      body { background: #fff; }
+      .header-btns, .toolbar, .card-actions, .select-chk, .select-bar, .offline-banner { display: none !important; }
+      .app-header { position: static; box-shadow: none; }
+      .booking-card { box-shadow: none; border: 1px solid #cbd5e1; border-left: 5px solid var(--navy); }
+    }
   </style>
 </head>
 <body>
@@ -365,11 +388,21 @@
     </div>
 
     <div class="toolbar">
-      <button class="bulk-btn" onclick="toggleBulkMenu()">🗑 Bulk Delete ▾</button>
-      <div id="bulkMenu" class="bulk-menu">
-        <button onclick="askClearCompleted()">✅ Clear Completed</button>
-        <button onclick="startSelectMode()">☑️ Select &amp; Delete</button>
-        <button onclick="askDeleteAll()">⚠️ Delete All Orders</button>
+      <div class="menu-anchor">
+        <button class="export-btn" onclick="toggleMenu('exportMenu')">📥 Export ▾</button>
+        <div id="exportMenu" class="drop-menu left">
+          <button onclick="exportExcelCsv()">📊 Download Excel (.csv)</button>
+          <button onclick="exportPdf()">📄 Save / Print PDF</button>
+        </div>
+      </div>
+
+      <div class="menu-anchor">
+        <button class="bulk-btn" onclick="toggleMenu('bulkMenu')">🗑 Bulk Delete ▾</button>
+        <div id="bulkMenu" class="drop-menu right">
+          <button onclick="askClearCompleted()">✅ Clear Completed</button>
+          <button onclick="startSelectMode()">☑️ Select &amp; Delete</button>
+          <button class="danger" onclick="askDeleteAll()">⚠️ Delete All Orders</button>
+        </div>
       </div>
     </div>
 
@@ -394,7 +427,7 @@
       <p id="modalMsg">ఈ బుకింగ్‌ను డిలీట్ చేయాలా?</p>
       <div class="modal-btns">
         <button class="btn-m-cancel" onclick="closeConfirmModal()">Cancel</button>
-        <button class="btn-m-delete" id="modalConfirmBtn">Delete</button>
+        <button class="btn-m-delete" id="modalConfirmBtn">OK</button>
       </div>
     </div>
   </div>
@@ -413,6 +446,7 @@
     const bookingsList = document.getElementById("bookingsList");
     const offlineBanner = document.getElementById("offlineBanner");
     const bulkMenu = document.getElementById("bulkMenu");
+    const exportMenu = document.getElementById("exportMenu");
     const selectBar = document.getElementById("selectBar");
     const selectCountEl = document.getElementById("selectCount");
 
@@ -428,6 +462,22 @@
 
     function getToken() { return localStorage.getItem(STORAGE_KEY) || ""; }
 
+    function closeAllMenus() {
+      bulkMenu.classList.remove("open");
+      exportMenu.classList.remove("open");
+    }
+
+    function toggleMenu(id) {
+      const target = document.getElementById(id);
+      const isOpen = target.classList.contains("open");
+      closeAllMenus();
+      if (!isOpen) target.classList.add("open");
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".menu-anchor")) closeAllMenus();
+    });
+
     function logout() {
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(CACHE_KEY);
@@ -437,16 +487,8 @@
       document.getElementById("adminPass").value = "";
     }
 
-    function toggleBulkMenu() {
-      bulkMenu.classList.toggle("open");
-    }
-
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest(".toolbar")) bulkMenu.classList.remove("open");
-    });
-
     function openConfirmModal(title, message, onConfirm) {
-      bulkMenu.classList.remove("open");
+      closeAllMenus();
       modalTitle.textContent = title;
       modalMsg.textContent = message;
       pendingAction = onConfirm;
@@ -464,16 +506,68 @@
       if (actionFn) await actionFn();
     });
 
+    /* ================= EXPORT EXCEL (CSV) & PDF ================= */
+
+    function escapeCsv(val) {
+      const str = String(val ?? "").replace(/"/g, '""');
+      return `"${str}"`;
+    }
+
+    function exportExcelCsv() {
+      closeAllMenus();
+      if (!currentBookings.length) {
+        return openConfirmModal("Info", "డౌన్‌లోడ్ చేయడానికి ఆర్డర్లు ఏవీ లేవు.", null);
+      }
+
+      const headers = ["ID", "Name", "Phone", "Address", "Capacity", "Status", "Created At"];
+      const rows = currentBookings.map((b) => [
+        escapeCsv(b.id),
+        escapeCsv(b.name),
+        escapeCsv(b.phone),
+        escapeCsv(b.address),
+        escapeCsv(b.capacity),
+        escapeCsv(b.status || "Pending"),
+        escapeCsv(b.created_at || "")
+      ].join(","));
+
+      const csvContent = [headers.join(","), ...rows].join("\n");
+      const dateStr = new Date().toISOString().slice(0, 10);
+      const fileName = `Bharath_Solar_Orders_${dateStr}.csv`;
+
+      if (window.AndroidBridge && typeof window.AndroidBridge.saveCsv === "function") {
+        window.AndroidBridge.saveCsv(fileName, csvContent);
+      } else {
+        const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function exportPdf() {
+      closeAllMenus();
+      if (!currentBookings.length) {
+        return openConfirmModal("Info", "PDF చేయడానికి ఆర్డర్లు ఏవీ లేవు.", null);
+      }
+      if (window.AndroidBridge && typeof window.AndroidBridge.printPdf === "function") {
+        window.AndroidBridge.printPdf();
+      } else {
+        window.print();
+      }
+    }
+
+    /* ================= DELETE ACTIONS ================= */
+
     async function sendDeleteRequest(payload) {
       const token = getToken();
       if (!token) return logout();
       try {
         const res = await fetch(ADMIN_API, {
           method: "DELETE",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`
-          },
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
           body: JSON.stringify(payload)
         });
         if (res.status === 401) return logout();
@@ -490,38 +584,22 @@
     }
 
     function askSingleDelete(id, name) {
-      openConfirmModal(
-        "Delete Order",
-        `"${name}" ఆర్డర్‌ను కచ్చితంగా డిలీట్ చేయాలా?`,
-        () => sendDeleteRequest({ id })
-      );
+      openConfirmModal("Delete Order", `"${name}" ఆర్డర్‌ను కచ్చితంగా డిలీట్ చేయాలా?`, () => sendDeleteRequest({ id }));
     }
 
     function askClearCompleted() {
       const doneCount = currentBookings.filter((b) => b.status === "Completed").length;
-      if (doneCount === 0) {
-        return openConfirmModal("Info", "Completed స్టేటస్‌లో ఆర్డర్లు ఏవీ లేవు.", null);
-      }
-      openConfirmModal(
-        "Clear Completed",
-        `మొత్తం ${doneCount} Completed ఆర్డర్లను డిలీట్ చేయాలా?`,
-        () => sendDeleteRequest({ action: "clear_completed" })
-      );
+      if (doneCount === 0) return openConfirmModal("Info", "Completed స్టేటస్‌లో ఆర్డర్లు ఏవీ లేవు.", null);
+      openConfirmModal("Clear Completed", `మొత్తం ${doneCount} Completed ఆర్డర్లను డిలీట్ చేయాలా?`, () => sendDeleteRequest({ action: "clear_completed" }));
     }
 
     function askDeleteAll() {
-      if (currentBookings.length === 0) {
-        return openConfirmModal("Info", "డిలీట్ చేయడానికి ఆర్డర్లు ఏవీ లేవు.", null);
-      }
-      openConfirmModal(
-        "Delete ALL Orders",
-        `జాగ్రత్త! మొత్తం ${currentBookings.length} ఆర్డర్లు శాశ్వతంగా డిలీట్ అవుతాయి. కొనసాగించాలా?`,
-        () => sendDeleteRequest({ action: "delete_all" })
-      );
+      if (currentBookings.length === 0) return openConfirmModal("Info", "డిలీట్ చేయడానికి ఆర్డర్లు ఏవీ లేవు.", null);
+      openConfirmModal("Delete ALL Orders", `జాగ్రత్త! మొత్తం ${currentBookings.length} ఆర్డర్లు శాశ్వతంగా డిలీట్ అవుతాయి. కొనసాగించాలా?`, () => sendDeleteRequest({ action: "delete_all" }));
     }
 
     function startSelectMode() {
-      bulkMenu.classList.remove("open");
+      closeAllMenus();
       isSelectMode = true;
       selectedIds.clear();
       selectCountEl.textContent = "0 Selected";
@@ -537,16 +615,12 @@
     }
 
     function askDeleteSelected() {
-      if (selectedIds.size === 0) {
-        return openConfirmModal("Info", "కనీసం ఒక ఆర్డర్‌పై టిక్ మార్క్ పెట్టండి.", null);
-      }
+      if (selectedIds.size === 0) return openConfirmModal("Info", "కనీసం ఒక ఆర్డర్‌పై టిక్ మార్క్ పెట్టండి.", null);
       const ids = Array.from(selectedIds);
-      openConfirmModal(
-        "Delete Selected",
-        `ఎంచుకున్న ${ids.length} ఆర్డర్లను డిలీట్ చేయాలా?`,
-        () => sendDeleteRequest({ action: "delete_selected", ids })
-      );
+      openConfirmModal("Delete Selected", `ఎంచుకున్న ${ids.length} ఆర్డర్లను డిలీట్ చేయాలా?`, () => sendDeleteRequest({ action: "delete_selected", ids }));
     }
+
+    /* ================= PUSH NOTIFICATIONS & DATA ================= */
 
     async function registerDeviceForPush(fcmToken) {
       const adminToken = getToken();
@@ -554,15 +628,10 @@
       try {
         await fetch(REGISTER_DEVICE_API, {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${adminToken}`
-          },
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${adminToken}` },
           body: JSON.stringify({ token: fcmToken })
         });
-      } catch {
-        // Retry silently on next app open
-      }
+      } catch {}
     }
 
     window.onFcmTokenReady = function (token) { registerDeviceForPush(token); };
