@@ -5,6 +5,7 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -12,19 +13,29 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Environment
+import android.print.PrintAttributes
+import android.print.PrintManager
+import android.provider.MediaStore
 import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.google.firebase.messaging.FirebaseMessaging
+import java.io.File
+import java.io.FileOutputStream
 
 /**
- * Bharath Solar Admin App - MainActivity (v2)
- * Embeds Admin Dashboard, requests Android 13+ notification permission,
- * and bridges FCM Device Token to admin.html for authenticated server registration.
+ * Bharath Solar Admin App - MainActivity (v4)
+ * Features:
+ *   - Embedded Admin Dashboard with Offline Cache
+ *   - Firebase Push Notification Token Bridge
+ *   - Native Android PrintManager for PDF Export
+ *   - MediaStore CSV Export to Downloads folder (Excel / Google Sheets compatible)
  */
 class MainActivity : Activity() {
 
@@ -34,6 +45,59 @@ class MainActivity : Activity() {
     inner class AndroidBridge {
         @JavascriptInterface
         fun getFcmToken(): String = currentFcmToken
+
+        @JavascriptInterface
+        fun printPdf() {
+            runOnUiThread {
+                val printManager = getSystemService(Context.PRINT_SERVICE) as PrintManager
+                val printAdapter = webView.createPrintDocumentAdapter("Bharath_Solar_Orders")
+                val jobName = "Bharath_Solar_Orders_${System.currentTimeMillis()}"
+                printManager.print(jobName, printAdapter, PrintAttributes.Builder().build())
+            }
+        }
+
+        @JavascriptInterface
+        fun saveCsv(fileName: String, csvContent: String) {
+            runOnUiThread {
+                try {
+                    val safeName = fileName.replace(Regex("[^a-zA-Z0-9._-]"), "_")
+                    val bytes = ("\uFEFF" + csvContent).toByteArray(Charsets.UTF_8)
+
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        val values = ContentValues().apply {
+                            put(MediaStore.Downloads.DISPLAY_NAME, safeName)
+                            put(MediaStore.Downloads.MIME_TYPE, "text/csv")
+                            put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
+                        }
+                        val uri = contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+                        if (uri != null) {
+                            contentResolver.openOutputStream(uri)?.use { it.write(bytes) }
+                            Toast.makeText(
+                                this@MainActivity,
+                                "Excel (.csv) Downloads ఫోల్డర్‌లో సేవ్ అయింది!",
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
+                    } else {
+                        val dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+                        if (!dir.exists()) dir.mkdirs()
+                        val file = File(dir, safeName)
+                        FileOutputStream(file).use { it.write(bytes) }
+                        Toast.makeText(
+                            this@MainActivity,
+                            "Excel (.csv) Downloads ఫోల్డర్‌లో సేవ్ అయింది!",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                } catch (e: Exception) {
+                    Toast.makeText(
+                        this@MainActivity,
+                        "ఫైల్ సేవ్ చేయడంలో లోపం జరిగింది.",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }
     }
 
     @SuppressLint("SetJavaScriptEnabled")
