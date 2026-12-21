@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "638760108705",
+    "project_id": "bharath-solar-4b896",
+    "storage_bucket": "bharath-solar-4b896.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:638760108705:android:f1ab33f45a89eaac55e6e0",
+        "android_client_info": {
+          "package_name": "com.bharathsolar.admin"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDO8oR-JB5QXWaqf6jdB5VIqPIEWuRZb7c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
