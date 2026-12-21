@@ -80,11 +80,11 @@
       margin-top: 10px;
       min-height: 20px;
     }
-    #appScreen { display: none; }
+    #appScreen { display: none; padding-bottom: 84px; }
     .app-header {
       background: var(--navy);
       color: #fff;
-      padding: 14px 16px;
+      padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -93,16 +93,16 @@
       z-index: 50;
       box-shadow: 0 2px 10px rgba(0,0,0,0.15);
     }
-    .app-title { font-weight: 800; font-size: 1.05rem; }
-    .header-btns { display: flex; gap: 8px; }
+    .app-title { font-weight: 800; font-size: 1rem; }
+    .header-btns { display: flex; gap: 6px; }
     .icon-btn {
       background: rgba(255,255,255,0.18);
       color: #fff;
       border: none;
-      padding: 7px 12px;
+      padding: 7px 10px;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
     }
     .offline-banner {
       display: none;
@@ -117,27 +117,72 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      padding: 14px 14px 4px;
+      padding: 12px 14px 4px;
     }
     .stat-box {
       background: #fff;
-      padding: 12px 8px;
+      padding: 10px 6px;
       border-radius: 12px;
       text-align: center;
       box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     }
-    .stat-num { font-size: 1.4rem; font-weight: 800; color: var(--navy); }
-    .stat-label { font-size: 0.78rem; color: #64748b; font-weight: 600; }
+    .stat-num { font-size: 1.35rem; font-weight: 800; color: var(--navy); }
+    .stat-label { font-size: 0.76rem; color: #64748b; font-weight: 600; }
+
+    /* Bulk Delete Toolbar */
+    .toolbar {
+      padding: 10px 14px 2px;
+      display: flex;
+      justify-content: flex-end;
+      position: relative;
+    }
+    .bulk-btn {
+      background: #fee2e2;
+      color: var(--red);
+      border: 1.5px solid #fecaca;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+    .bulk-menu {
+      display: none;
+      position: absolute;
+      right: 14px;
+      top: 48px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+      border: 1px solid var(--border);
+      min-width: 195px;
+      z-index: 60;
+      overflow: hidden;
+    }
+    .bulk-menu.open { display: block; }
+    .bulk-menu button {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .bulk-menu button:last-child { border-bottom: none; color: var(--red); }
+
+    /* Bookings List */
     .bookings-container {
-      padding: 14px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
     .booking-card {
       background: var(--card);
       border-radius: 14px;
-      padding: 16px;
+      padding: 15px;
       box-shadow: 0 3px 12px rgba(0,0,0,0.06);
       border-left: 5px solid var(--orange);
     }
@@ -146,36 +191,46 @@
     .card-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       margin-bottom: 8px;
       gap: 8px;
     }
-    .cust-name { font-size: 1.1rem; font-weight: 800; color: var(--navy); }
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .select-chk {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--red);
+    }
+    .cust-name { font-size: 1.08rem; font-weight: 800; color: var(--navy); }
     .cap-badge {
       background: #fff7ed;
       color: var(--orange);
       border: 1px solid #fed7aa;
       padding: 3px 10px;
       border-radius: 50px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       white-space: nowrap;
     }
-    .card-detail { font-size: 0.92rem; color: #334155; margin-bottom: 5px; }
-    .card-time { font-size: 0.78rem; color: #94a3b8; margin-bottom: 12px; }
+    .card-detail { font-size: 0.9rem; color: #334155; margin-bottom: 5px; }
+    .card-time { font-size: 0.76rem; color: #94a3b8; margin-bottom: 10px; }
     .card-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
       border-top: 1px solid var(--border);
-      padding-top: 12px;
+      padding-top: 10px;
     }
     .action-link {
       text-decoration: none;
       padding: 8px 12px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: #fff;
     }
@@ -186,7 +241,7 @@
       border-radius: 8px;
       border: 1.5px solid #cbd5e1;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       background: #f8fafc;
       margin-left: auto;
     }
@@ -197,7 +252,7 @@
       padding: 8px 10px;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.86rem;
     }
     .empty-msg {
       text-align: center;
@@ -205,6 +260,77 @@
       color: #64748b;
       font-weight: 600;
     }
+
+    /* Sticky Bottom Bar for Select & Delete Mode */
+    .select-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--dark);
+      color: #fff;
+      padding: 12px 14px;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 80;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.2);
+    }
+    .select-bar.active { display: flex; }
+    .select-bar-btns { display: flex; gap: 8px; }
+    .btn-cancel-sel {
+      background: #475569;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+    .btn-confirm-sel {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    /* Custom In-App Confirmation Modal (Replaces blocked WebView confirm/alert) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 340px;
+      border-radius: 16px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.28);
+    }
+    .modal-card h3 { color: var(--red); font-size: 1.15rem; margin-bottom: 8px; }
+    .modal-card p { color: #334155; font-size: 0.92rem; margin-bottom: 18px; line-height: 1.5; }
+    .modal-btns { display: flex; gap: 10px; }
+    .modal-btns button {
+      flex: 1;
+      border: none;
+      padding: 11px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+    .btn-m-cancel { background: #e2e8f0; color: var(--text); }
+    .btn-m-delete { background: var(--red); color: #fff; }
   </style>
 </head>
 <body>
@@ -233,23 +359,44 @@
     <div id="offlineBanner" class="offline-banner">ఆఫ్‌లైన్ మోడ్: సేవ్ చేసిన పాత వివరాలు చూపిస్తోంది</div>
 
     <div class="stats-grid">
-      <div class="stat-box">
-        <div class="stat-num" id="statTotal">0</div>
-        <div class="stat-label">మొత్తం</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num" id="statPending" style="color: var(--orange);">0</div>
-        <div class="stat-label">పెండింగ్</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num" id="statDone" style="color: var(--green);">0</div>
-        <div class="stat-label">పూర్తయినవి</div>
+      <div class="stat-box"><div class="stat-num" id="statTotal">0</div><div class="stat-label">మొత్తం</div></div>
+      <div class="stat-box"><div class="stat-num" id="statPending" style="color: var(--orange);">0</div><div class="stat-label">పెండింగ్</div></div>
+      <div class="stat-box"><div class="stat-num" id="statDone" style="color: var(--green);">0</div><div class="stat-label">పూర్తయినవి</div></div>
+    </div>
+
+    <div class="toolbar">
+      <button class="bulk-btn" onclick="toggleBulkMenu()">🗑 Bulk Delete ▾</button>
+      <div id="bulkMenu" class="bulk-menu">
+        <button onclick="askClearCompleted()">✅ Clear Completed</button>
+        <button onclick="startSelectMode()">☑️ Select &amp; Delete</button>
+        <button onclick="askDeleteAll()">⚠️ Delete All Orders</button>
       </div>
     </div>
 
     <main id="bookingsList" class="bookings-container">
       <div class="empty-msg">లోడ్ అవుతోంది...</div>
     </main>
+  </div>
+
+  <!-- Select & Delete Bottom Bar -->
+  <div id="selectBar" class="select-bar">
+    <span id="selectCount" style="font-weight: 800; font-size: 0.9rem;">0 Selected</span>
+    <div class="select-bar-btns">
+      <button class="btn-cancel-sel" onclick="exitSelectMode()">Cancel</button>
+      <button class="btn-confirm-sel" onclick="askDeleteSelected()">Delete Selected</button>
+    </div>
+  </div>
+
+  <!-- Custom Delete Confirmation Modal -->
+  <div id="confirmModal" class="modal-overlay">
+    <div class="modal-card">
+      <h3 id="modalTitle">Delete Confirmation</h3>
+      <p id="modalMsg">ఈ బుకింగ్‌ను డిలీట్ చేయాలా?</p>
+      <div class="modal-btns">
+        <button class="btn-m-cancel" onclick="closeConfirmModal()">Cancel</button>
+        <button class="btn-m-delete" id="modalConfirmBtn">Delete</button>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -265,17 +412,140 @@
     const loginError = document.getElementById("loginError");
     const bookingsList = document.getElementById("bookingsList");
     const offlineBanner = document.getElementById("offlineBanner");
+    const bulkMenu = document.getElementById("bulkMenu");
+    const selectBar = document.getElementById("selectBar");
+    const selectCountEl = document.getElementById("selectCount");
 
-    function getToken() {
-      return localStorage.getItem(STORAGE_KEY) || "";
-    }
+    const confirmModal = document.getElementById("confirmModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalMsg = document.getElementById("modalMsg");
+    const modalConfirmBtn = document.getElementById("modalConfirmBtn");
+
+    let currentBookings = [];
+    let isSelectMode = false;
+    let selectedIds = new Set();
+    let pendingAction = null;
+
+    function getToken() { return localStorage.getItem(STORAGE_KEY) || ""; }
 
     function logout() {
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(CACHE_KEY);
+      exitSelectMode();
       appScreen.style.display = "none";
       loginScreen.style.display = "flex";
       document.getElementById("adminPass").value = "";
+    }
+
+    function toggleBulkMenu() {
+      bulkMenu.classList.toggle("open");
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".toolbar")) bulkMenu.classList.remove("open");
+    });
+
+    function openConfirmModal(title, message, onConfirm) {
+      bulkMenu.classList.remove("open");
+      modalTitle.textContent = title;
+      modalMsg.textContent = message;
+      pendingAction = onConfirm;
+      confirmModal.classList.add("active");
+    }
+
+    function closeConfirmModal() {
+      confirmModal.classList.remove("active");
+      pendingAction = null;
+    }
+
+    modalConfirmBtn.addEventListener("click", async () => {
+      const actionFn = pendingAction;
+      closeConfirmModal();
+      if (actionFn) await actionFn();
+    });
+
+    async function sendDeleteRequest(payload) {
+      const token = getToken();
+      if (!token) return logout();
+      try {
+        const res = await fetch(ADMIN_API, {
+          method: "DELETE",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`
+          },
+          body: JSON.stringify(payload)
+        });
+        if (res.status === 401) return logout();
+        if (res.ok) {
+          exitSelectMode();
+          await loadBookings();
+        } else {
+          const data = await res.json().catch(() => ({}));
+          openConfirmModal("Error", data.message || "డిలీట్ కాలేదు. మళ్లీ ప్రయత్నించండి.", null);
+        }
+      } catch {
+        openConfirmModal("Offline", "ఇంటర్నెట్ కనెక్షన్ చెక్ చేసి మళ్లీ ప్రయత్నించండి.", null);
+      }
+    }
+
+    function askSingleDelete(id, name) {
+      openConfirmModal(
+        "Delete Order",
+        `"${name}" ఆర్డర్‌ను కచ్చితంగా డిలీట్ చేయాలా?`,
+        () => sendDeleteRequest({ id })
+      );
+    }
+
+    function askClearCompleted() {
+      const doneCount = currentBookings.filter((b) => b.status === "Completed").length;
+      if (doneCount === 0) {
+        return openConfirmModal("Info", "Completed స్టేటస్‌లో ఆర్డర్లు ఏవీ లేవు.", null);
+      }
+      openConfirmModal(
+        "Clear Completed",
+        `మొత్తం ${doneCount} Completed ఆర్డర్లను డిలీట్ చేయాలా?`,
+        () => sendDeleteRequest({ action: "clear_completed" })
+      );
+    }
+
+    function askDeleteAll() {
+      if (currentBookings.length === 0) {
+        return openConfirmModal("Info", "డిలీట్ చేయడానికి ఆర్డర్లు ఏవీ లేవు.", null);
+      }
+      openConfirmModal(
+        "Delete ALL Orders",
+        `జాగ్రత్త! మొత్తం ${currentBookings.length} ఆర్డర్లు శాశ్వతంగా డిలీట్ అవుతాయి. కొనసాగించాలా?`,
+        () => sendDeleteRequest({ action: "delete_all" })
+      );
+    }
+
+    function startSelectMode() {
+      bulkMenu.classList.remove("open");
+      isSelectMode = true;
+      selectedIds.clear();
+      selectCountEl.textContent = "0 Selected";
+      selectBar.classList.add("active");
+      renderBookings(currentBookings);
+    }
+
+    function exitSelectMode() {
+      isSelectMode = false;
+      selectedIds.clear();
+      selectBar.classList.remove("active");
+      renderBookings(currentBookings);
+    }
+
+    function askDeleteSelected() {
+      if (selectedIds.size === 0) {
+        return openConfirmModal("Info", "కనీసం ఒక ఆర్డర్‌పై టిక్ మార్క్ పెట్టండి.", null);
+      }
+      const ids = Array.from(selectedIds);
+      openConfirmModal(
+        "Delete Selected",
+        `ఎంచుకున్న ${ids.length} ఆర్డర్లను డిలీట్ చేయాలా?`,
+        () => sendDeleteRequest({ action: "delete_selected", ids })
+      );
     }
 
     async function registerDeviceForPush(fcmToken) {
@@ -295,10 +565,7 @@
       }
     }
 
-    // Called automatically by Android MainActivity once FCM token is ready
-    window.onFcmTokenReady = function (token) {
-      registerDeviceForPush(token);
-    };
+    window.onFcmTokenReady = function (token) { registerDeviceForPush(token); };
 
     function syncDeviceToken() {
       if (window.AndroidBridge && typeof window.AndroidBridge.getFcmToken === "function") {
@@ -312,23 +579,20 @@
       loginError.textContent = "";
       const pass = document.getElementById("adminPass").value.trim();
       if (!pass) return;
-
       const btn = document.getElementById("loginBtn");
       btn.disabled = true;
       btn.textContent = "చెక్ చేస్తోంది...";
 
       try {
-        const res = await fetch(ADMIN_API, {
-          headers: { Authorization: `Bearer ${pass}` }
-        });
+        const res = await fetch(ADMIN_API, { headers: { Authorization: `Bearer ${pass}` } });
         const data = await res.json();
-
         if (res.ok && data.success) {
           localStorage.setItem(STORAGE_KEY, pass);
           localStorage.setItem(CACHE_KEY, JSON.stringify(data.bookings));
           loginScreen.style.display = "none";
           appScreen.style.display = "block";
-          renderBookings(data.bookings);
+          currentBookings = data.bookings;
+          renderBookings(currentBookings);
           syncDeviceToken();
         } else {
           loginError.textContent = data.message || "తప్పు పాస్‌వర్డ్!";
@@ -344,25 +608,23 @@
     async function loadBookings() {
       const token = getToken();
       if (!token) return logout();
-
       offlineBanner.style.display = "none";
       try {
-        const res = await fetch(ADMIN_API, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        const res = await fetch(ADMIN_API, { headers: { Authorization: `Bearer ${token}` } });
         if (res.status === 401) return logout();
-
         const data = await res.json();
         if (data.success) {
-          localStorage.setItem(CACHE_KEY, JSON.stringify(data.bookings));
-          renderBookings(data.bookings);
+          currentBookings = data.bookings || [];
+          localStorage.setItem(CACHE_KEY, JSON.stringify(currentBookings));
+          renderBookings(currentBookings);
           syncDeviceToken();
         }
       } catch {
         const cached = localStorage.getItem(CACHE_KEY);
         if (cached) {
           offlineBanner.style.display = "block";
-          renderBookings(JSON.parse(cached));
+          currentBookings = JSON.parse(cached);
+          renderBookings(currentBookings);
         } else {
           bookingsList.textContent = "లోడ్ చేయడంలో సమస్య ఉంది. Refresh నొక్కండి.";
         }
@@ -374,40 +636,19 @@
       try {
         const res = await fetch(ADMIN_API, {
           method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`
-          },
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
           body: JSON.stringify({ id, status: newStatus })
         });
         if (res.ok) loadBookings();
       } catch {
-        alert("స్టేటస్ అప్‌డేట్ కాలేదు. ఇంటర్నెట్ చెక్ చేయండి.");
-      }
-    }
-
-    async function deleteBooking(id) {
-      if (!confirm("ఈ బుకింగ్‌ను కచ్చితంగా డిలీట్ చేయాలా?")) return;
-      const token = getToken();
-      try {
-        const res = await fetch(ADMIN_API, {
-          method: "DELETE",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`
-          },
-          body: JSON.stringify({ id })
-        });
-        if (res.ok) loadBookings();
-      } catch {
-        alert("డిలీట్ కాలేదు.");
+        openConfirmModal("Offline", "స్టేటస్ అప్‌డేట్ కాలేదు. ఇంటర్నెట్ చెక్ చేయండి.", null);
       }
     }
 
     function renderBookings(bookings) {
       document.getElementById("statTotal").textContent = bookings.length;
-      document.getElementById("statPending").textContent = bookings.filter(b => b.status === "Pending").length;
-      document.getElementById("statDone").textContent = bookings.filter(b => b.status === "Completed").length;
+      document.getElementById("statPending").textContent = bookings.filter((b) => b.status === "Pending").length;
+      document.getElementById("statDone").textContent = bookings.filter((b) => b.status === "Completed").length;
 
       bookingsList.innerHTML = "";
       if (!bookings.length) {
@@ -425,15 +666,31 @@
         const top = document.createElement("div");
         top.className = "card-top";
 
+        const titleWrap = document.createElement("div");
+        titleWrap.className = "card-title-wrap";
+
+        if (isSelectMode) {
+          const chk = document.createElement("input");
+          chk.type = "checkbox";
+          chk.className = "select-chk";
+          chk.checked = selectedIds.has(b.id);
+          chk.addEventListener("change", () => {
+            if (chk.checked) selectedIds.add(b.id);
+            else selectedIds.delete(b.id);
+            selectCountEl.textContent = `${selectedIds.size} Selected`;
+          });
+          titleWrap.appendChild(chk);
+        }
+
         const nameEl = document.createElement("div");
         nameEl.className = "cust-name";
         nameEl.textContent = b.name;
+        titleWrap.appendChild(nameEl);
 
         const capEl = document.createElement("span");
         capEl.className = "cap-badge";
         capEl.textContent = b.capacity;
-
-        top.append(nameEl, capEl);
+        top.append(titleWrap, capEl);
 
         const phoneEl = document.createElement("div");
         phoneEl.className = "card-detail";
@@ -477,7 +734,7 @@
         const delBtn = document.createElement("button");
         delBtn.className = "btn-del";
         delBtn.textContent = "🗑";
-        delBtn.addEventListener("click", () => deleteBooking(b.id));
+        delBtn.addEventListener("click", () => askSingleDelete(b.id, b.name));
 
         actions.append(callBtn, waBtn, select, delBtn);
         card.append(top, phoneEl, addrEl, timeEl, actions);
@@ -489,7 +746,10 @@
       loginScreen.style.display = "none";
       appScreen.style.display = "block";
       const cached = localStorage.getItem(CACHE_KEY);
-      if (cached) renderBookings(JSON.parse(cached));
+      if (cached) {
+        currentBookings = JSON.parse(cached);
+        renderBookings(currentBookings);
+      }
       loadBookings();
     }
   </script>
